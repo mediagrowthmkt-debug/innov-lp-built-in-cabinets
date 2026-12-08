@@ -20,7 +20,7 @@ document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closes
 <meta name="description" content="Custom built-in cabinets, bookshelves, media walls and window seats made in our own shop. Serving Wakefield, Reading, Woburn and the North Shore.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="../assets/img/brand/favicon-innov.png"><link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
-<link rel="canonical" href="https://builtins.innovbuildersusa.com/">
+<link rel="canonical" href="https://builtins.innovbuildersusa.com/google/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -35,7 +35,33 @@ document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closes
 
 <link rel="preload" as="image" href="../assets/img/lp/hero.webp" imagesrcset="../assets/img/lp/hero-720.webp 720w, ../assets/img/lp/hero-960.webp 960w, ../assets/img/lp/hero.webp 1600w" imagesizes="100vw" fetchpriority="high">
 
-<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Sora';font-style:normal;font-weight:500 800;font-display:swap;src:url(../assets/fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Sora';font-style:normal;font-weight:500 800;font-display:swap;src:url(../assets/fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* MG 08-12-26: servico em botoes + formulario na 1a tela do celular */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.svc-grid legend{font-weight:700;margin-bottom:10px;font-size:1rem;color:#16161d}
+.svc-opt{position:relative;display:block}
+.svc-opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.svc-opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:10px 12px;border:1.5px solid var(--line,#ddd);border-radius:12px;background:#f5f5fb;font-weight:600;font-size:.93rem;line-height:1.25;color:#16161d;cursor:pointer;transition:all .15s}
+.svc-opt input:checked+span,.svc-opt span:hover{border-color:var(--gold);background:#fff;box-shadow:0 0 0 2px var(--gold) inset}
+.svc-opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.steppanel[data-step="0"] .stepnav{display:none}
+.lp-hero-marquee--after{display:none}
+@media(max-width:860px){
+  .lp-hero .hero-inner{padding-top:18px!important;gap:16px}
+  .lp-form-card .lp-form-sub{display:none}
+  .lp-form-card .lp-fin-chip{padding:8px 10px;font-size:.8rem;margin-bottom:10px}
+  .lp-form-card .stepbar{margin-bottom:12px}
+  .lp-hero .hero-content .lp-hero-marquee,.lp-hero .hero-content .lead,.lp-hero .hero-content .hero-location{display:none}
+  .lp-hero h1{font-size:clamp(1.7rem,7.4vw,2.3rem);margin-bottom:0}
+  .lp-hero .eyebrow{margin-bottom:8px}
+  .lp-form-card{padding:20px 16px}
+  .lp-form-card h2{font-size:1.35rem}
+  .lp-hero-marquee--after{display:block;margin-top:0}
+  .svc-grid{gap:8px}
+  .svc-opt span{min-height:44px;padding:8px 10px;font-size:.86rem}
+  .svc-grid legend{margin-bottom:8px}
+}
+</style>
 <style>/* ============================================================
    Innov Builders: Design System
    Preto + Dourado metálico + Branco · moderno, rápido, responsivo
@@ -1369,19 +1395,7 @@ html,body{overflow-x:hidden;max-width:100%}
             <div class="stepdot" data-dot="1"><span class="stepnum">2</span><span class="steplbl">Contact</span></div>
           </div>
           <div class="steppanel" data-step="0">
-            <label class="visually-hidden" for="hero-sf-service">What are you looking for?</label>
-            <select id="hero-sf-service" name="service" class="stepinput" required>
-             <option value="">Select a service...</option>
-             <option value="Bookshelves or Library Wall">Bookshelves or Library Wall</option>
-             <option value="Media Wall or Entertainment Center">Media Wall or Entertainment Center</option>
-             <option value="Fireplace Built-Ins">Fireplace Built-Ins</option>
-             <option value="Window Seat or Bench">Window Seat or Bench</option>
-             <option value="Mudroom Lockers and Entry Storage">Mudroom Lockers and Entry Storage</option>
-             <option value="Home Office Built-Ins">Home Office Built-Ins</option>
-             <option value="Under-Stair Storage">Under-Stair Storage</option>
-             <option value="Built-In Bar or Beverage Center">Built-In Bar or Beverage Center</option>
-             <option value="Other / Not Sure">Other / Not Sure</option>
-            </select>
+            <fieldset class="svc-grid" id="hero-sf-service"><legend>What are you looking for?</legend><label class="svc-opt"><input type="radio" name="service" value="Bookshelves or Library Wall" required><span>Bookshelves or Library Wall</span></label><label class="svc-opt"><input type="radio" name="service" value="Media Wall or Entertainment Center"><span>Media Wall or Entertainment Center</span></label><label class="svc-opt"><input type="radio" name="service" value="Fireplace Built-Ins"><span>Fireplace Built-Ins</span></label><label class="svc-opt"><input type="radio" name="service" value="Window Seat or Bench"><span>Window Seat or Bench</span></label><label class="svc-opt"><input type="radio" name="service" value="Mudroom Lockers and Entry Storage"><span>Mudroom Lockers and Entry Storage</span></label><label class="svc-opt"><input type="radio" name="service" value="Home Office Built-Ins"><span>Home Office Built-Ins</span></label><label class="svc-opt"><input type="radio" name="service" value="Under-Stair Storage"><span>Under-Stair Storage</span></label><label class="svc-opt"><input type="radio" name="service" value="Built-In Bar or Beverage Center"><span>Built-In Bar or Beverage Center</span></label><label class="svc-opt" style="grid-column:1/-1"><input type="radio" name="service" value="Other / Not Sure"><span>Other / Not Sure</span></label></fieldset>
             <div class="stepnav"><button type="button" class="btn btn--gold stepnext">Continue</button></div>
           </div>
           <div class="steppanel" data-step="1" hidden>
@@ -1399,6 +1413,7 @@ html,body{overflow-x:hidden;max-width:100%}
         <a class="lp-form-call" href="tel:+19789193913">Prefer to talk? Call <b>+1 978-919-3913</b></a>
         <p class="lp-lic-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>MA HIC #212869</span><span>&middot;</span><span>CSL CS-108151 via BBC partner</span><span>&middot;</span><span>Insured up to $1M</span><span>&middot;</span><span>5-Year Warranty</span></p>
       </div>
+      <div class="lp-hero-marquee lp-hero-marquee--after" aria-hidden="true"><div class="lp-hero-marquee-track"><img src="../assets/img/lp/marquee/bi-fireplace-beverly-ma-after-02-c0d967.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-media-wall-newton-ma-after-00-c3edd5.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-under-stair-brookline-ma-after-00-41c4fb.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-window-bench-quincy-ma-after-00-bb7aaa.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-fireplace-shelves-ma-after-00-98f5df.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-bar-sherborn-ma-after-01-fddfe7.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-harvard-ma-after-01-87ef34.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-salem-ma-after-00-ed798a.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-fireplace-beverly-ma-after-02-c0d967.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-media-wall-newton-ma-after-00-c3edd5.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-under-stair-brookline-ma-after-00-41c4fb.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-window-bench-quincy-ma-after-00-bb7aaa.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-fireplace-shelves-ma-after-00-98f5df.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-bar-sherborn-ma-after-01-fddfe7.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-harvard-ma-after-01-87ef34.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"><img src="../assets/img/lp/marquee/bi-salem-ma-after-00-ed798a.webp" width="205" height="256" alt="Custom built-ins by Innov Builders" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -1841,19 +1856,7 @@ html,body{overflow-x:hidden;max-width:100%}
             <div class="stepdot" data-dot="1"><span class="stepnum">2</span><span class="steplbl">Contact</span></div>
           </div>
           <div class="steppanel" data-step="0">
-            <label class="visually-hidden" for="ct-sf-service">What are you looking for?</label>
-            <select id="ct-sf-service" name="service" class="stepinput" required>
-             <option value="">Select a service...</option>
-             <option value="Bookshelves or Library Wall">Bookshelves or Library Wall</option>
-             <option value="Media Wall or Entertainment Center">Media Wall or Entertainment Center</option>
-             <option value="Fireplace Built-Ins">Fireplace Built-Ins</option>
-             <option value="Window Seat or Bench">Window Seat or Bench</option>
-             <option value="Mudroom Lockers and Entry Storage">Mudroom Lockers and Entry Storage</option>
-             <option value="Home Office Built-Ins">Home Office Built-Ins</option>
-             <option value="Under-Stair Storage">Under-Stair Storage</option>
-             <option value="Built-In Bar or Beverage Center">Built-In Bar or Beverage Center</option>
-             <option value="Other / Not Sure">Other / Not Sure</option>
-            </select>
+            <fieldset class="svc-grid" id="ct-sf-service"><legend>What are you looking for?</legend><label class="svc-opt"><input type="radio" name="service" value="Bookshelves or Library Wall" required><span>Bookshelves or Library Wall</span></label><label class="svc-opt"><input type="radio" name="service" value="Media Wall or Entertainment Center"><span>Media Wall or Entertainment Center</span></label><label class="svc-opt"><input type="radio" name="service" value="Fireplace Built-Ins"><span>Fireplace Built-Ins</span></label><label class="svc-opt"><input type="radio" name="service" value="Window Seat or Bench"><span>Window Seat or Bench</span></label><label class="svc-opt"><input type="radio" name="service" value="Mudroom Lockers and Entry Storage"><span>Mudroom Lockers and Entry Storage</span></label><label class="svc-opt"><input type="radio" name="service" value="Home Office Built-Ins"><span>Home Office Built-Ins</span></label><label class="svc-opt"><input type="radio" name="service" value="Under-Stair Storage"><span>Under-Stair Storage</span></label><label class="svc-opt"><input type="radio" name="service" value="Built-In Bar or Beverage Center"><span>Built-In Bar or Beverage Center</span></label><label class="svc-opt" style="grid-column:1/-1"><input type="radio" name="service" value="Other / Not Sure"><span>Other / Not Sure</span></label></fieldset>
             <div class="stepnav"><button type="button" class="btn btn--gold stepnext">Continue</button></div>
           </div>
           <div class="steppanel" data-step="1" hidden>
@@ -1937,19 +1940,7 @@ html,body{overflow-x:hidden;max-width:100%}
             <div class="stepdot" data-dot="1"><span class="stepnum">2</span><span class="steplbl">Contact</span></div>
           </div>
           <div class="steppanel" data-step="0">
-            <label class="visually-hidden" for="md-sf-service">What are you looking for?</label>
-            <select id="md-sf-service" name="service" class="stepinput" required>
-             <option value="">Select a service...</option>
-             <option value="Bookshelves or Library Wall">Bookshelves or Library Wall</option>
-             <option value="Media Wall or Entertainment Center">Media Wall or Entertainment Center</option>
-             <option value="Fireplace Built-Ins">Fireplace Built-Ins</option>
-             <option value="Window Seat or Bench">Window Seat or Bench</option>
-             <option value="Mudroom Lockers and Entry Storage">Mudroom Lockers and Entry Storage</option>
-             <option value="Home Office Built-Ins">Home Office Built-Ins</option>
-             <option value="Under-Stair Storage">Under-Stair Storage</option>
-             <option value="Built-In Bar or Beverage Center">Built-In Bar or Beverage Center</option>
-             <option value="Other / Not Sure">Other / Not Sure</option>
-            </select>
+            <fieldset class="svc-grid" id="md-sf-service"><legend>What are you looking for?</legend><label class="svc-opt"><input type="radio" name="service" value="Bookshelves or Library Wall" required><span>Bookshelves or Library Wall</span></label><label class="svc-opt"><input type="radio" name="service" value="Media Wall or Entertainment Center"><span>Media Wall or Entertainment Center</span></label><label class="svc-opt"><input type="radio" name="service" value="Fireplace Built-Ins"><span>Fireplace Built-Ins</span></label><label class="svc-opt"><input type="radio" name="service" value="Window Seat or Bench"><span>Window Seat or Bench</span></label><label class="svc-opt"><input type="radio" name="service" value="Mudroom Lockers and Entry Storage"><span>Mudroom Lockers and Entry Storage</span></label><label class="svc-opt"><input type="radio" name="service" value="Home Office Built-Ins"><span>Home Office Built-Ins</span></label><label class="svc-opt"><input type="radio" name="service" value="Under-Stair Storage"><span>Under-Stair Storage</span></label><label class="svc-opt"><input type="radio" name="service" value="Built-In Bar or Beverage Center"><span>Built-In Bar or Beverage Center</span></label><label class="svc-opt" style="grid-column:1/-1"><input type="radio" name="service" value="Other / Not Sure"><span>Other / Not Sure</span></label></fieldset>
             <div class="stepnav"><button type="button" class="btn btn--gold stepnext">Continue</button></div>
           </div>
           <div class="steppanel" data-step="1" hidden>
@@ -2232,5 +2223,6 @@ setTimeout(() => { if (callFab) callFab.classList.add('show'); }, 5000);
   },true);
 })();
 </script>
+<script>document.addEventListener('change',function(e){var r=e.target;if(r&&r.name==='service'&&r.type==='radio'){var p=r.closest('.steppanel');var b=p&&p.querySelector('.stepnext');if(b)setTimeout(function(){b.click();},180);}});</script>
 </body>
 </html>
